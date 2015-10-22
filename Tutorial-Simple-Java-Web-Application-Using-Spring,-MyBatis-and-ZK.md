@@ -1,5 +1,3 @@
-# Tutorial Simple Java Web Application Using Spring, MyBatis and ZK
-
 This tutorial will explains how to build a simple Java Web Application using Spring, myBatis and ZK framework. The goal is to make an application that can manage user and be able to login into the system.
 
 ## Stack
