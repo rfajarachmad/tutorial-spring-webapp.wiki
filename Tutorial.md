@@ -1,6 +1,6 @@
 # Tutorial Simple Java Web Application Using Spring, MyBatis and ZK
 
-This tutorial will explains how to build a Java Web Application using Spring, myBatis and ZK framework. We will make a simple scenario with several entities.
+This tutorial will explains how to build a simple Java Web Application using Spring, myBatis and ZK framework. The goal is to make an application that can manage user and be able to login into the system.
 
 ## Stack
 * JDK 1.6
@@ -14,6 +14,8 @@ This tutorial will explains how to build a Java Web Application using Spring, my
 * Eclipse IDE
 
 ## Step-by-step
+***
+
 ### Create Maven Project
 Open eclipse IDE and make sure you already have maven plugin installed. Click File -> New -> Maven Project and tick Create a simple project then click next. fill the artifact detail and click finish.
 
@@ -85,7 +87,7 @@ Create User entity
 
 `@Service` annotation will tell spring that the class is a service and `@Autowired` annotation will create spring bean automatically when the application starting up. So, we don't need to create UserMapper instance manually. '@Transactional' annotation will manage the database session automatically.
 
-### Create Zul and Composer
+### Create User Interface
 
 * Create UI for User Search. Composer: [UserSearchComposer.java](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/java/com/fajarachmad/tutorial/composer/UserSearchComposer.java) UI: [user_search.zul](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/user_search.zul)
 
@@ -93,12 +95,18 @@ Create User entity
 
 * Create UI for login. UI: [login.zul](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/login.zul)
 
+### Database Init Script
+
+* Create Init Database [schema.sql](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/resources/schema.sql)
+
+* Create Init Data [test-data.sql](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/resources/test-data.sql)
+
 ### Create Spring Configuration
 
 * Create Spring Configuration [applicationContext.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/WEB-INF/applicationContext.xml)
 
 * Create Security Configuration [applicationContext-security.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/WEB-INF/applicationContext-security.xml)
 
-### Configure web.xml
+### Configure [web.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/WEB-INF/web.xml)
 
 ## Run The Application
