@@ -14,35 +14,60 @@ This tutorial will explains how to build a simple Java Web Application using Spr
 * Eclipse IDE
 
 ## Step-by-step
-***
 
-### Create Maven Project
-Open eclipse IDE and make sure you already have maven plugin installed. Click File -> New -> Maven Project and tick Create a simple project then click next. fill the artifact detail and click finish.
+### Maven Project
 
-### Configure POM file
+* Create Maven Project
+  Open eclipse IDE and make sure you already have maven plugin installed. Click File -> New -> Maven Project and tick Create a simple project then click next. fill the artifact detail and click finish.
+
+### The [pom.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/pom.xml) file
 * Register Project Dependency
 
-Register all dependencies needed by the project under the `<dependencies>` tag
+    Register all dependencies needed by the project under the `<dependencies>` tag
+
+        <dependencies>
+             .....
+             <dependency>
+	        <groupId>org.zkoss.zk</groupId>
+	        <artifactId>zk</artifactId>
+	        <version>${zk.version}</version>
+	     </dependency>
+             ....
+        </dependencies>
 
 * Define Build Plugin
 
-### Create POJO
+        <build>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.0</version>
+                    <configuration>
+                        <source>${jdk.version}</source>
+                        <target>${jdk.version}</target>
+                    </configuration>
+                </plugin>
+            </plugins>
+         </build>
 
-Create User entity
+### POJO
 
-    package com.fajarachmad.tutorial.domain;
-    
-    public class User implements Serializable{
-	
-	private int id;
-	private String username;
-	private String password;
-	private boolean active;
+* Create User entity
+
+        package com.fajarachmad.tutorial.domain;
         
-        //implement setter and getter
-    }
+        public class User implements Serializable{
+	
+	    private int id;
+	    private String username;
+	    private String password;
+	    private boolean active;
+            
+            //implement setter and getter
+        }
 
-### Create Entity Mapper
+### MyBatis Mapper
 * Create Mapper Interface
 
         package com.fajarachmad.tutorial.mapper;
@@ -73,7 +98,7 @@ Create User entity
 		    <result property="active" column="FLAG_ACTIVE" javaType="boolean" jdbcType="NUMERIC"/>
 	    </resultMap>
 
-### Create Service
+### Service
 * Create [UserService.java](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/java/com/fajarachmad/tutorial/service/UserService.java) interface
 
 * Create [UserServiceImpl.java](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/java/com/fajarachmad/tutorial/service/impl/UserServiceImpl.java) as service implementation
@@ -85,15 +110,13 @@ Create User entity
                private UserMapper userMapper;
           }
 
-`@Service` annotation will tell spring that the class is a service and `@Autowired` annotation will create spring bean automatically when the application starting up. So, we don't need to create UserMapper instance manually. '@Transactional' annotation will manage the database session automatically.
+    `@Service` annotation will tell spring that the class is a service and `@Autowired` annotation will create spring bean automatically when the application starting up. So, we don't need to create UserMapper instance manually. '@Transactional' annotation will manage the database session automatically.
 
-### Create User Interface
+### User Interface
 
 * Create UI for User Search. Composer: [UserSearchComposer.java](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/java/com/fajarachmad/tutorial/composer/UserSearchComposer.java) UI: [user_search.zul](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/user_search.zul)
 
 * Create UI for User Detail. Composer: [UserDetailComposer.java](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/java/com/fajarachmad/tutorial/composer/UserDetailComposer.java) UI: [user_detail.zul](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/user_detail.zul)
-
-* Create UI for login. UI: [login.zul](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/login.zul)
 
 ### Database Init Script
 
@@ -101,12 +124,22 @@ Create User entity
 
 * Create Init Data [test-data.sql](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/resources/test-data.sql)
 
-### Create Spring Configuration
+### Spring Configuration
 
 * Create Spring Configuration [applicationContext.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/WEB-INF/applicationContext.xml)
 
-* Create Security Configuration [applicationContext-security.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/WEB-INF/applicationContext-security.xml)
+### Authentication
+
+* Create UI for login. UI: [login.zul](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/login.zul)
+
+* Create Authentication Provider [MyAuthenticationProvider.java](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/java/com/fajarachmad/tutorial/security/MyAuthenticationProvider.java)
+
+* Create Spring Security Configuration [applicationContext-security.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/WEB-INF/applicationContext-security.xml)
 
 ### Configure [web.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/webapp/WEB-INF/web.xml)
 
 ## Run The Application
+
+* Install maven project `$ mvn clean install`
+
+* Run the application by using jetty plugin `$ mvn jetty:run`
