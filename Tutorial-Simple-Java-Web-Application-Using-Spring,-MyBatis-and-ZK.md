@@ -19,9 +19,12 @@ This tutorial will explains how to build a simple Java Web Application using Spr
   Open eclipse IDE and make sure you already have maven plugin installed. Click File -> New -> Maven Project and tick Create a simple project then click next. fill the artifact detail and click finish.
 
 ### The [pom.xml](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/pom.xml) file
-* Register Project Dependency
 
-    Register all dependencies needed by the project under the `<dependencies>` tag
+POM stands for "Project Object Model". It is an XML representation of a Maven project held in a file named pom.xml. The POM contains all necessary information about a project, as well as configurations of plugins to be used during the build process.
+
+* Project Dependency
+    
+    The foundation of the POM is its dependency list. Most every project depends upon others to build and run correctly. Maven downloads and links the dependencies on compilation. As an added bonus, Maven brings in the dependencies of those dependencies (transitive dependencies), allowing your list to focus solely on the dependencies your project requires.
 
         <dependencies>
              .....
@@ -35,7 +38,9 @@ This tutorial will explains how to build a simple Java Web Application using Spr
 
     For more detail about dependency management can refer to [this link](https://maven.apache.org/pom.html#Dependencies).
 
-* Define Build Plugin
+* Build Settings
+
+    Build element handles things like declaring the project's directory structure and managing plugins.
 
         <build>
             <plugins>
