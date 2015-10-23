@@ -33,6 +33,8 @@ This tutorial will explains how to build a simple Java Web Application using Spr
              ....
         </dependencies>
 
+    For more detail about dependency management can refer to [this link](https://maven.apache.org/pom.html#Dependencies).
+
 * Define Build Plugin
 
         <build>
@@ -48,6 +50,8 @@ This tutorial will explains how to build a simple Java Web Application using Spr
                 </plugin>
             </plugins>
          </build>
+
+    For more detail about Maven Build Element can refer to [this link](https://maven.apache.org/pom.html#Build_Settings)
 
 ### POJO
 
@@ -96,6 +100,8 @@ This tutorial will explains how to build a simple Java Web Application using Spr
 		    <result property="active" column="FLAG_ACTIVE" javaType="boolean" jdbcType="NUMERIC"/>
 	    </resultMap>
 
+    For more detail about MyBatis Mapper XML file can refer to [this link](https://mybatis.github.io/mybatis-3/sqlmap-xml.html)
+
 ### Service
 * Create [UserService.java](https://github.com/rfajarachmad/tutorial-spring-webapp/blob/master/src/main/java/com/fajarachmad/tutorial/service/UserService.java) interface
 
@@ -108,7 +114,11 @@ This tutorial will explains how to build a simple Java Web Application using Spr
                private UserMapper userMapper;
           }
 
-    `@Service` annotation will tell spring that the class is a service and `@Autowired` annotation will create spring bean automatically when the application starting up. So, we don't need to create UserMapper instance manually. '@Transactional' annotation will manage the database session automatically.
+    `@Service` annotation will tell spring that the class is a service. For more detail about class path scanning and managed components can refer to [this link](http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/#beans-classpath-scanning)
+
+    `@Autowired` annotation will create spring bean automatically when the application starting up. So, we don't need to create UserMapper instance manually. For more detail about `@Autowired` annotation you can refer to [this link](http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/#beans-autowired-annotation)
+
+    `@Transactional` annotation will manage the database session automatically. For more detail about transaction management you can refer to [this link](http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/#transaction-declarative)
 
 ### User Interface
 
